@@ -1,0 +1,18 @@
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!example.tfvars
+
+# Python / Virtual Environments
+__pycache__/
+*.pyc
+.venv/
+env/
+.cache/
+
+# Hugging Face / Model Caches
+.cache/
+vector_db/

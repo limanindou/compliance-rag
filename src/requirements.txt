@@ -1,0 +1,17 @@
+fastapi==0.110.0
+uvicorn==0.28.0
+pydantic==2.6.4
+langchain==0.2.16
+langchain-huggingface==0.0.3
+langchain-community==0.2.16
+chromadb==0.5.5
+transformers==4.39.3
+accelerate==0.28.0
+torch==2.2.2
+opentelemetry-api==1.24.0
+opentelemetry-sdk==1.24.0
+opentelemetry-instrumentation-fastapi==0.45.0
+boto3==1.34.69
+pypdf==4.1.0
+streamlit==1.32.2
+huggingface-hub==0.22.2
