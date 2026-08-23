@@ -1,5 +1,3 @@
-Below is the complete README.md content in a single block. You can copy everything inside the block directly into your terminal after cat > README.md <<'EOF'.
-
 # 🇿🇦 Compliance RAG
 
 > An AI-powered South African regulatory and compliance intelligence platform using Retrieval-Augmented Generation (RAG), local GPU inference, vector search, OpenTelemetry, Prometheus, Grafana and Jaeger.
