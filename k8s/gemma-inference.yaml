@@ -1,0 +1,27 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+
+metadata:
+  name: gemma-compliance-service
+  namespace: default
+
+spec:
+  predictor:
+    serviceAccountName: kserve-hf-sa
+
+    model:
+      modelFormat:
+        name: huggingface
+
+      storageUri: "hf://google/gemma-2-2b-it"
+
+      resources:
+        requests:
+          cpu: "1"
+          memory: "6Gi"
+          nvidia.com/gpu: "1"
+
+        limits:
+          cpu: "2"
+          memory: "12Gi"
+          nvidia.com/gpu: "1"

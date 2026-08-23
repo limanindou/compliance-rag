@@ -1,40 +1,27 @@
-# Use an official lightweight Python image optimized for ML workloads
-FROM python:3.10-slim
+FROM nvidia/cuda:12.9.1-runtime-ubuntu22.04
 
-# Set working directory inside the container
-WORKDIR /app
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
 
-# Install system dependencies required for building python packages & sqlite (needed for Chroma)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    curl \
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-venv \
     git \
+    curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Upgrade pip
-RUN pip install --no-cache-dir --upgrade pip
+WORKDIR /app
 
-# Copy and install requirements first (to leverage Docker layer caching)
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY src/requirements.txt /app/requirements.txt
 
-# Set environment variables for Hugging Face caching
-ENV PYTHONUNBUFFERED=1
-ENV HF_HOME=/app/.cache/huggingface
+RUN pip3 install --no-cache-dir --upgrade pip && \
+    pip3 install --no-cache-dir -r /app/requirements.txt
 
-# OPTIONAL: Download the model weights during the build so they are baked into the image
-# (If it's a gated model like Gemma, you can pass your token via docker build --build-arg HF_TOKEN=your_token)
-ARG HF_TOKEN
-RUN python -c "from huggingface_hub import snapshot_download; snapshot_download('google/gemma-2-2b-it', token='$HF_TOKEN')"
+COPY src /app/src
+COPY vector_db /app/vector_db
 
-# Copy the source code directory into the container
-COPY src/ ./src/
-
-# Copy the pre-generated vector database into the container 
-COPY vector_db/ ./vector_db/
-
-# Expose the FastAPI application port
 EXPOSE 8000
 
-# Command to run the FastAPI application using Uvicorn
-CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python3", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]

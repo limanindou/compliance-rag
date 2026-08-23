@@ -24,6 +24,11 @@ spec:
         env:
         - name: PORT
           value: "8000"
+        - name: HF_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: hf-secret
+              key: hf_token
         resources:
           limits:
             cpu: "2"
